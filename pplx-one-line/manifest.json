@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Perplexity – odpověď jednou větou v1.3",
+  "version": "1.3",
+  "description": "Označ text a nahoře se zobrazí odpověď z Perplexity API (max 1 věta).",
+  "permissions": ["storage", "contextMenus", "activeTab", "scripting"],
+  "host_permissions": ["https://api.perplexity.ai/*", "<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle", "all_frames": true }],
+  "action": { "default_popup": "popup.html", "default_title": "Perplexity – 1 věta" },
+  "commands": {
+    "ask": {
+      "suggested_key": { "default": "Alt+Q" },
+      "description": "Zeptat se na označený text"
+    },
+    "screenshot": {
+      "suggested_key": { "default": "Alt+S" },
+      "description": "Vyfotit stránku a zeptat se Perplexity"
+    }
+  }
+}
